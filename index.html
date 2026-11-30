@@ -236,7 +236,7 @@ input[type=text],input[type=password],input:not([type]),textarea,select{font-siz
 <audio id="au" preload="auto"></audio>
 <script>
 let ITEMS=[];
-const CATS=[['talk','講義','Academic Talk。長い講義を40〜50秒のパートに分けてある。'],['conv','会話','Conversation。2人の声の切り替わりに付いていく。'],['ann','アナウンス','Announcement。日時・場所・変更点を聞き取る。'],['intv','Interview お手本','Speaking の型をそのまま口に入れる。'],['lr','Listen & Repeat','本番の Listen & Repeat 形式（1文ずつ・30秒前後）。長く練習したいときは講義・会話へ。']];
+const CATS=[['mmbh','MMBH 回答','MMBH の課題の模範解答 36問（D1-01〜D3-12）。覚えたい回答をシャドーイングで口に入れる。上から順に。'],['talk','講義','Academic Talk。長い講義を40〜50秒のパートに分けてある。'],['conv','会話','Conversation。2人の声の切り替わりに付いていく。'],['ann','アナウンス','Announcement。日時・場所・変更点を聞き取る。'],['intv','Interview お手本','Speaking の型をそのまま口に入れる。'],['lr','Listen & Repeat','本番の Listen & Repeat 形式（1文ずつ・30秒前後）。長く練習したいときは講義・会話へ。']];
 // day plans: [key, label, target, guide]
 const PLAN1=[
  ['c','内容確認',1,'<b>内容確認：英文を見ずに</b>1回聞く。わからなかった所は「英＋和」で確認。'],
@@ -287,7 +287,7 @@ function subDays(id){const p=prog(id);return dayKeys(id).filter(k=>(p.days[k].su
 function logSec(sec,id){const k='log-'+today();const L=Object.assign({sec:0,items:{}},LS.get(k,{}));L.sec=Math.round(L.sec+sec);L.items[id]=Math.round((L.items[id]||0)+sec);LS.set(k,L)}
 function fbFor(id){const f=LS.get('fb',{});return (f&&f[id])||[]}
 // ---------- home ----------
-let curCat=(()=>{try{return localStorage.getItem(PFX+'cat')||'talk'}catch(e){return 'talk'}})();let showGuide=false;
+let curCat=(()=>{try{return localStorage.getItem(PFX+'cat')||'mmbh'}catch(e){return 'mmbh'}})();let showGuide=false;
 function renderHome(){
  const root=$('home');root.innerHTML='';
  const t=LS.get('log-'+today(),{sec:0});let streak=0;for(let i=0;i<60;i++){const d=new Date();d.setDate(d.getDate()-i);const v=LS.get('log-'+ymd(d),null);if(v&&v.sec>=60)streak++;else if(i>0)break}
@@ -340,7 +340,7 @@ function renderPlayer(){
  chrome.append(views);
  const sc=h('div',{class:'script',id:'script'});
  if(k==='fb')sc.append(fbBox(true));
- if(IT.q)sc.append(h('div',{class:'q',text:'Q. '+IT.q}));
+ if(IT.q)sc.append(h('div',{class:'q',text:'Q. '+IT.q}));if(IT.qja)sc.append(h('div',{class:'small muted',style:'margin:-4px 0 8px',text:IT.qja}));
  const showMk=st.mk&&(st.view==='en'||st.view==='both');
  if(showMk&&showGuide)sc.append(h('div',{class:'legend'},Object.entries(MKN).map(([t,[a,b]])=>h('span',null,h('i',{class:'bd b'+t,text:a}),b))));
  if(st.view==='hide'){sc.append(h('div',{class:'hiddenbox',html:'英文を隠しています<br><span class="small">'+(cur>=0?'いま '+(cur+1)+' / '+IT.lines.length+' 文目':'再生ボタンで開始')+'</span>'}))}
@@ -673,7 +673,7 @@ function openSheet(){const st=S();const sh=$('sheet');sh.innerHTML='';
   h('div',{class:'row',style:'justify-content:flex-end'},h('button',{class:'btn primary',type:'button',text:'閉じる',onclick:closeSheet})));
  sh.hidden=false;$('shade').hidden=false}
 function closeSheet(){$('sheet').hidden=true;$('shade').hidden=true;if(IT)renderPlayer();else renderHome()}
-const BUILD={"v": "11/29 12:03", "files": {"data.enc": "4b0ba39346b3f73d", "meta.json": "7015bfb45284441e", "audio/ann1.enc": "913bf69ddf87f5c3", "audio/ann2.enc": "4a162a4f4d9239ec", "audio/ann3.enc": "4d147595ab270650", "audio/cD1.enc": "98588e4ec3d21e31", "audio/cD2.enc": "e3b88e99615d9a9e", "audio/cE1.enc": "4d0810679ae3f435", "audio/cE2.enc": "388823dd299a95f5", "audio/conv1.enc": "4e9801f5a0d9a25d", "audio/conv2.enc": "cf01deafa6d81a67", "audio/conv3.enc": "f9dacaf8cbc22ffe", "audio/iv1.enc": "798ff701abeb7e99", "audio/iv2.enc": "2947021560f7d951", "audio/iv3.enc": "4f6358f2ce343eee", "audio/iv4.enc": "83f0d32f176595a2", "audio/iv5.enc": "206977040db52261", "audio/iv6.enc": "704ef0c1457f0a41", "audio/iv7.enc": "11e4589bf1f95603", "audio/iv8.enc": "faa422ed2274eb51", "audio/iv_00.enc": "42cde7a0de605532", "audio/iv_01.enc": "6cad31b851b1f76e", "audio/iv_02.enc": "925d565eee042784", "audio/iv_03.enc": "64b1181a8cc69154", "audio/iv_04.enc": "24aea52d554ddf5c", "audio/iv_05.enc": "01c8b322fce506b8", "audio/iv_06.enc": "bf2853a0806e1dcf", "audio/iv_07.enc": "01be470ba3a9c57e", "audio/iv_08.enc": "5ea428d3653b0592", "audio/iv_09.enc": "a881798a00bb9e5e", "audio/iv_10.enc": "2923be2a99ef786a", "audio/iv_11.enc": "c39b68afd4c084e1", "audio/iv_12.enc": "bae9cb484e8626c8", "audio/iv_13.enc": "860687c590e89b51", "audio/iv_14.enc": "65984f1dd200b42f", "audio/iv_15.enc": "2858460d10bf7bdc", "audio/iv_16.enc": "b950f23cb1f49027", "audio/iv_17.enc": "e1768e90cc765329", "audio/lr03.enc": "f5e5b00f2dfe8c22", "audio/lr04.enc": "2c025abc51cbca77", "audio/lr05.enc": "8fe6ecfbd6183a43", "audio/lr06.enc": "ffa294be1d2950ca", "audio/lr07.enc": "95e450c7700780e1", "audio/lr08.enc": "0ca90eaf7b51b9c6", "audio/lr09.enc": "a273793cbd71cdf8", "audio/lr10.enc": "fbf6e6443197a91a", "audio/lr11.enc": "60a1d87196689b85", "audio/lr12.enc": "53246537c83addb9", "audio/lr13.enc": "aba88183680f4f37", "audio/lr14.enc": "e12247ed9e9ef1aa", "audio/lr15.enc": "d4f2c8d756418cec", "audio/lr16.enc": "f339114e417a6154", "audio/lr17.enc": "068c6f28938238aa", "audio/sk_b1.enc": "ffb91bd107eaa1f4", "audio/sk_b2.enc": "8e7d02815e996e10", "audio/sk_b3.enc": "4bc7578719ce3970", "audio/sk_b4.enc": "1a13248c955a37af", "audio/sk_b5.enc": "429475c7b6805825", "audio/sk_b6.enc": "cfbb8484cbe5393f", "audio/sk_b7.enc": "7711ad16b03cb00d", "audio/sk_b8.enc": "2e6e20a280a43ff0", "audio/sk_p1.enc": "f0ab58874332cd78", "audio/sk_p2.enc": "c34a083d56b872ab", "audio/sk_t1.enc": "48781fe2d10bb693", "audio/sk_t10.enc": "15f03194594b7c18", "audio/sk_t2.enc": "fbe3bb5adddc561b", "audio/sk_t3.enc": "7df202d8a5e88c6b", "audio/sk_t4.enc": "289bfa09927f2dec", "audio/sk_t5.enc": "df2016f9d33f0dca", "audio/sk_t6.enc": "dc5c401fcc474460", "audio/sk_t7.enc": "b32c88683c8dff3b", "audio/sk_t8.enc": "d0c20f82202e9d58", "audio/sk_t9.enc": "169c03253269a436", "audio/tA1.enc": "ceb6432f876a5d31", "audio/tA2.enc": "7090d726d41c357e", "audio/tA3.enc": "5c41a903e1bcf3b9", "audio/tB1.enc": "9186fe7365d53b5e", "audio/tB2.enc": "3c2a751100213441", "audio/tB3.enc": "88e536677ba89fd5", "audio/tC1.enc": "2015c71deee94115", "audio/tC2.enc": "1cae5aa1ce5a1c36", "audio/tC3.enc": "167e3e3ffdab4efd", "audio/talk1.enc": "bfe04dbbe766d1fd", "audio/talk2.enc": "d87d40160a9d86e0", "audio/talk3.enc": "522112f2f810065e", "audio/talk4.enc": "6fc3c43fc9b6698b"}};
+const BUILD={"v": "11/30 17:33", "files": {"data.enc": "babdb465d87abbfd", "meta.json": "7015bfb45284441e", "audio/ann1.enc": "913bf69ddf87f5c3", "audio/ann2.enc": "4a162a4f4d9239ec", "audio/ann3.enc": "4d147595ab270650", "audio/cD1.enc": "98588e4ec3d21e31", "audio/cD2.enc": "e3b88e99615d9a9e", "audio/cE1.enc": "4d0810679ae3f435", "audio/cE2.enc": "388823dd299a95f5", "audio/conv1.enc": "4e9801f5a0d9a25d", "audio/conv2.enc": "cf01deafa6d81a67", "audio/conv3.enc": "f9dacaf8cbc22ffe", "audio/iv1.enc": "798ff701abeb7e99", "audio/iv2.enc": "2947021560f7d951", "audio/iv3.enc": "4f6358f2ce343eee", "audio/iv4.enc": "83f0d32f176595a2", "audio/iv5.enc": "206977040db52261", "audio/iv6.enc": "704ef0c1457f0a41", "audio/iv7.enc": "11e4589bf1f95603", "audio/iv8.enc": "faa422ed2274eb51", "audio/iv_00.enc": "42cde7a0de605532", "audio/iv_01.enc": "6cad31b851b1f76e", "audio/iv_02.enc": "925d565eee042784", "audio/iv_03.enc": "64b1181a8cc69154", "audio/iv_04.enc": "24aea52d554ddf5c", "audio/iv_05.enc": "01c8b322fce506b8", "audio/iv_06.enc": "bf2853a0806e1dcf", "audio/iv_07.enc": "01be470ba3a9c57e", "audio/iv_08.enc": "5ea428d3653b0592", "audio/iv_09.enc": "a881798a00bb9e5e", "audio/iv_10.enc": "2923be2a99ef786a", "audio/iv_11.enc": "c39b68afd4c084e1", "audio/iv_12.enc": "bae9cb484e8626c8", "audio/iv_13.enc": "860687c590e89b51", "audio/iv_14.enc": "65984f1dd200b42f", "audio/iv_15.enc": "2858460d10bf7bdc", "audio/iv_16.enc": "b950f23cb1f49027", "audio/iv_17.enc": "e1768e90cc765329", "audio/lr03.enc": "f5e5b00f2dfe8c22", "audio/lr04.enc": "2c025abc51cbca77", "audio/lr05.enc": "8fe6ecfbd6183a43", "audio/lr06.enc": "ffa294be1d2950ca", "audio/lr07.enc": "95e450c7700780e1", "audio/lr08.enc": "0ca90eaf7b51b9c6", "audio/lr09.enc": "a273793cbd71cdf8", "audio/lr10.enc": "fbf6e6443197a91a", "audio/lr11.enc": "60a1d87196689b85", "audio/lr12.enc": "53246537c83addb9", "audio/lr13.enc": "aba88183680f4f37", "audio/lr14.enc": "e12247ed9e9ef1aa", "audio/lr15.enc": "d4f2c8d756418cec", "audio/lr16.enc": "f339114e417a6154", "audio/lr17.enc": "068c6f28938238aa", "audio/mb101.enc": "5ac1d3fb95499eae", "audio/mb102.enc": "27975490beca714a", "audio/mb103.enc": "11eadbf9b51c3466", "audio/mb104.enc": "16d0277982db3195", "audio/mb105.enc": "f4457fa283ff4103", "audio/mb106.enc": "15a5f2efbc338ad7", "audio/mb107.enc": "a059fff75bd1b862", "audio/mb108.enc": "3815bb30e82954bb", "audio/mb109.enc": "b09adc94a224ac76", "audio/mb110.enc": "6e74f961f4366b97", "audio/mb111.enc": "9fd956d6329be47a", "audio/mb112.enc": "0bc06b58764c078d", "audio/mb201.enc": "955f5c1c60535b9b", "audio/mb202.enc": "6b85c90e39645cdb", "audio/mb203.enc": "a131b78d891e9748", "audio/mb204.enc": "15a3f3aaeed5b09b", "audio/mb205.enc": "80b644269a2e77d4", "audio/mb206.enc": "eb2c03b6448758a3", "audio/mb207.enc": "172628b6209775b5", "audio/mb208.enc": "8d9274e751a46cad", "audio/mb209.enc": "099f87b0af79cfd9", "audio/mb210.enc": "feeb96c1cbd77189", "audio/mb211.enc": "d502899aae817d35", "audio/mb212.enc": "285e73e707aaa4f2", "audio/mb301.enc": "0eb280a9d05ff44b", "audio/mb302.enc": "4815878bfd7e5083", "audio/mb303.enc": "83955971e223d995", "audio/mb304.enc": "a18f4a2940994ae1", "audio/mb305.enc": "d864fefa0d46b0d2", "audio/mb306.enc": "bee85b2be6037c3a", "audio/mb307.enc": "6aaef2325b890bb2", "audio/mb308.enc": "b64e1ae6d87b4ca4", "audio/mb309.enc": "056450553fe640b6", "audio/mb310.enc": "0a4f55f5d0c19e47", "audio/mb311.enc": "5ac10f12d84b088f", "audio/mb312.enc": "58b7fbc61f63fb89", "audio/sk_b1.enc": "ffb91bd107eaa1f4", "audio/sk_b2.enc": "8e7d02815e996e10", "audio/sk_b3.enc": "4bc7578719ce3970", "audio/sk_b4.enc": "1a13248c955a37af", "audio/sk_b5.enc": "429475c7b6805825", "audio/sk_b6.enc": "cfbb8484cbe5393f", "audio/sk_b7.enc": "7711ad16b03cb00d", "audio/sk_b8.enc": "2e6e20a280a43ff0", "audio/sk_p1.enc": "f0ab58874332cd78", "audio/sk_p2.enc": "c34a083d56b872ab", "audio/sk_t1.enc": "48781fe2d10bb693", "audio/sk_t10.enc": "15f03194594b7c18", "audio/sk_t2.enc": "fbe3bb5adddc561b", "audio/sk_t3.enc": "7df202d8a5e88c6b", "audio/sk_t4.enc": "289bfa09927f2dec", "audio/sk_t5.enc": "df2016f9d33f0dca", "audio/sk_t6.enc": "dc5c401fcc474460", "audio/sk_t7.enc": "b32c88683c8dff3b", "audio/sk_t8.enc": "d0c20f82202e9d58", "audio/sk_t9.enc": "169c03253269a436", "audio/tA1.enc": "ceb6432f876a5d31", "audio/tA2.enc": "7090d726d41c357e", "audio/tA3.enc": "5c41a903e1bcf3b9", "audio/tB1.enc": "9186fe7365d53b5e", "audio/tB2.enc": "3c2a751100213441", "audio/tB3.enc": "88e536677ba89fd5", "audio/tC1.enc": "2015c71deee94115", "audio/tC2.enc": "1cae5aa1ce5a1c36", "audio/tC3.enc": "167e3e3ffdab4efd", "audio/talk1.enc": "bfe04dbbe766d1fd", "audio/talk2.enc": "d87d40160a9d86e0", "audio/talk3.enc": "522112f2f810065e", "audio/talk4.enc": "6fc3c43fc9b6698b"}};
 // GitHub 上のファイルが、この版で作ったものと同じかを確かめる
 async function siteCheck(out){const names=Object.keys(BUILD.files);if(!names.length){out.textContent='確認用の情報がありません。';return}
  const bad=[],miss=[];let n=0;
@@ -759,33 +759,41 @@ const gwait=ms=>new Promise(r=>setTimeout(r,ms));
 let GEM_LIST=null;
 async function gemModels(key){
  if(GEM_LIST)return GEM_LIST;
- try{const c=LS.get('gmlist',null);if(c&&c.d===today()&&c.m&&c.m.length)return GEM_LIST=c.m}catch(e){}
+ try{const c=LS.get('gmlist2',null);if(c&&c.d===today()&&c.m&&c.m.length)return GEM_LIST=c.m}catch(e){}
  try{const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':key}});const j=await res.json().catch(()=>({}));
   if(!res.ok)return GEM_FB;
   const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/^models\/gemini/i.test(m.name)&&!/tts|image|embedding|live|native-audio|computer-use|robotics|thinking|exp/i.test(m.name)).map(m=>m.name.replace(/^models\//,''));
   const ver=m=>{const x=m.match(/gemini-(\d+(?:\.\d+)?)/);return x?+x[1]:0};
-  const rank=m=>(/flash/.test(m)&&!/lite/.test(m)?0:/flash-lite|flash.*lite/.test(m)?2:/pro/.test(m)?3:4)*1000-(/latest/.test(m)?500:0)-ver(m)*10+(/preview/.test(m)?5:0);
-  const out=ms.sort((a,b)=>rank(a)-rank(b)).slice(0,5);if(!out.length)return GEM_FB;
-  LS.set('gmlist',{d:today(),m:out});return GEM_LIST=out}catch(e){return GEM_FB}}
-// 混雑（503など）は待って再試行し、だめなら別のモデルに切り替える
+  const fam=m=>/lite/.test(m)?'lite':/flash/.test(m)?'flash':/pro/.test(m)?'pro':'x';
+  // 同じ世代・同じ系統はサーバーも同じなので、混雑すると全部断られる。世代と系統をばらして並べる
+  const best={};for(const m of ms){if(/latest/.test(m))continue;const k=fam(m)+'|'+ver(m);const sc=(/preview/.test(m)?1:0);if(!best[k]||sc<best[k].sc||(sc===best[k].sc&&m.length<best[k].m.length))best[k]={m,sc}}
+  const pick=f=>Object.entries(best).filter(([k])=>k.startsWith(f+'|')).map(([k,v])=>({m:v.m,v:+k.split('|')[1],sc:v.sc})).sort((x,y)=>x.sc-y.sc||y.v-x.v).map(x=>x.m);
+  const fl=pick('flash'),li=pick('lite'),out=[];
+  for(let i=0;out.length<6&&(i<fl.length||i<li.length);i++){if(fl[i])out.push(fl[i]);if(li[i]&&out.length<6)out.push(li[i])}
+  if(!out.length)return GEM_FB;
+  LS.set('gmlist2',{d:today(),m:out});return GEM_LIST=out}catch(e){return GEM_FB}}
+// 混雑（503）は Google 側の都合。別の世代・軽いモデルに切り替え、全部だめなら少し待ってもう1周する
 async function gemCall(parts,json,onStat){const st=S();if(!st.gkey)throw new Error('nokey');
  const first=(st.gmodel||DEFM).replace(/^models\//,'');const list=await gemModels(st.gkey);
- const models=[first].concat(list.filter(m=>m!==first)).slice(0,5);const seen=[];let last='',firstGone=false;
- for(const m of models){
-  for(let a=0;a<2;a++){let res,j;const ctl=window.AbortController?new AbortController():null,t0=Date.now();
-   const tick=setInterval(()=>{if(onStat)onStat(m+' に送信中… '+Math.round((Date.now()-t0)/1000)+'秒（音声は30〜90秒かかることがあります）')},1000);
+ const models=[first].concat(list.filter(m=>m!==first)).slice(0,7);const seen=[];let last='',firstGone=false;
+ const say=t=>{if(onStat)onStat(t)};
+ for(let round=0;round<2;round++){
+  if(round){if(!seen.some(x=>x>=500))break;for(let w=20;w>0;w--){say('Google 側が混雑中（503）。'+w+'秒待って、もう一度全部のモデルで試します…');await gwait(1000)}}
+  for(const m of models){
+   let res,j;const ctl=window.AbortController?new AbortController():null,t0=Date.now();
+   const tick=setInterval(()=>say(m+' に送信中… '+Math.round((Date.now()-t0)/1000)+'秒（音声は30〜90秒かかることがあります）'),1000);
    const kill=setTimeout(()=>{if(ctl)ctl.abort()},120000);
    try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','x-goog-api-key':st.gkey},
     body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:Object.assign({temperature:0.2},json?{responseMimeType:'application/json'}:{})})});j=await res.json().catch(()=>({}))}
-   catch(e){clearInterval(tick);clearTimeout(kill);const to=e&&e.name==='AbortError';last=to?'2分待っても返事がありませんでした':'通信できませんでした（'+e.message+'）';seen.push(to?504:'net');if(onStat)onStat(to?m+' の返事が来ないので、別のモデルで試します…':'通信をやり直しています…');if(to)break;await gwait(1500);continue}
+   catch(e){clearInterval(tick);clearTimeout(kill);const to=e&&e.name==='AbortError';last=to?'2分待っても返事がありませんでした':'通信できませんでした（'+e.message+'）';seen.push(to?504:'net');say(to?m+' の返事が来ないので、別のモデルで試します…':'通信をやり直しています…');await gwait(1500);continue}
    clearInterval(tick);clearTimeout(kill);
-   if(res.ok){if(firstGone&&m!==first)setS({gmodel:m});return (((j.candidates||[])[0]||{}).content||{parts:[]}).parts.map(p=>p.text||'').join('\n')}
+   if(res.ok){const txt=(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.map(p=>p.text||'').join('\n');if(txt.trim()){if(m!==first&&firstGone)setS({gmodel:m});return txt}seen.push('empty');last='空の返事でした';continue}
    seen.push(res.status);last=apiErr(res.status,j);
-   if(res.status>=500){if(onStat)onStat('Gemini が混雑中。'+(a?'別のモデル（'+m+' 以外）で試します…':'少し待って再送します…'));await gwait(a?3000:1500);continue}
-   if(res.status===429||res.status===404){if(res.status===404&&m===first)firstGone=true;if(onStat)onStat(m+' が使えないので、別のモデルで試します…');break}
+   if(res.status>=500){say(m+' は混雑中（Google 側）。別のモデルで試します…');await gwait(2000);continue}
+   if(res.status===429||res.status===404){if(res.status===404&&m===first)firstGone=true;say(m+' は使えないので、別のモデルで試します…');continue}
    throw new Error(last)}}
- GEM_LIST=null;try{LS.set('gmlist',null)}catch(e){}
- if(seen.some(x=>x>=500))throw new Error('Gemini が混雑していて、'+models.length+'つのモデルすべてで断られました。数分おいてもう一度押してください（録音は保存されています）。');
+ GEM_LIST=null;try{LS.set('gmlist2',null)}catch(e){}
+ if(seen.some(x=>x>=500))throw new Error('Google 側が混雑していて、'+models.length+'つのモデルすべてで2回ずつ断られました（503。キーや設定の問題ではありません）。数分おいてもう一度押してください。');
  if(seen.includes(429))throw new Error(apiErr(429,{}));
  throw new Error(last)}
 // ---------- grading ----------
@@ -795,8 +803,17 @@ function normW(t){t=String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/ca
  return t.split(/\s+/).filter(Boolean).flatMap(w=>(CONTR[w]||NUMW[w]||w).split(' '))}
 function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
  const okA=new Array(m).fill(false),okB=new Array(n).fill(false);let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){okA[i]=okB[j]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return {n:d[0][0],okA,okB}}
+// 地名・人名・TOEFL などの固有名詞は、英語の音声認識が別の単語にしやすい（Fukuoka → for cocoa など）。
+// 固有名詞が入るはずの位置に、前後の一致した語にはさまれた未一致の語（1〜3語）があれば、その名前を言ったとみなす
+function skNames(a){const out=new Set();String(a).split(/(?<=[.?!])\s+/).forEach(sen=>{sen.split(/\s+/).forEach((w,k)=>{const x=w.replace(/[^A-Za-z]/g,'');if(!x||x==='I')return;if(/^[A-Z]{2,}$/.test(x)||(k>0&&/^[A-Z][a-z]+$/.test(x)))out.add(x.toLowerCase())})});return out}
+function namePatch(r,h2,L,names){if(!names.size)return 0;let saved=0;
+ const pairs=[];for(let i=0,j=0;i<r.length;i++){if(!L.okA[i])continue;while(j<h2.length&&!(L.okB[j]&&h2[j]===r[i]))j++;pairs.push([i,j]);j++}
+ r.forEach((w,p)=>{if(L.okA[p]||!names.has(w))return;let jl=-1,jr=h2.length;pairs.forEach(([i,j])=>{if(i<p)jl=j;else if(i>p&&jr===h2.length)jr=j});
+  const gap=[];for(let j=jl+1;j<jr;j++)if(!L.okB[j])gap.push(j);
+  if(gap.length>=1&&gap.length<=3&&gap.length===jr-jl-1){L.okA[p]=true;gap.forEach(j=>L.okB[j]=true);L.n++;saved+=gap.length-1}});
+ return saved}
 function gradeSK(said,answers){const h2=normW(said);let best=null;
- answers.forEach(a=>{const r=normW(a),L=lcs(r,h2),score=L.n/Math.max(r.length,h2.length,1);if(!best||score>best.score)best={a,score,okB:L.okB,okA:L.okA,r}});return best}
+ answers.forEach(a=>{const r=normW(a),L=lcs(r,h2),extra=namePatch(r,h2,L,skNames(a)),score=L.n/Math.max(r.length,h2.length-extra,1);if(!best||score>best.score)best={a,score,okB:L.okB,okA:L.okA,r}});return best}
 // ---------- 瞬間英作文 ----------
 function skState(){return Object.assign({items:{},lessons:{}},LS.get('sk',{}))}
 function dueItems(){const st=skState(),t=today(),out=[];Object.keys(st.items).forEach(k=>{const v=st.items[k];if(v.due&&v.due<=t){const [lid,qi]=k.split(':');const L=SP.lessons.find(x=>x.id===lid);if(L&&L.q[+qi])out.push({lid,qi:+qi})}});return out}
@@ -936,6 +953,7 @@ async function ivBody(){const b=$('ivBody');if(!b)return;b.innerHTML='';const i=
  const gb=h('button',{class:'btn primary',type:'button',text:'Gemini で添削',disabled:!r,onclick:()=>ivGrade(gb,msg)});
  b.append(h('div',{class:'row'},h('button',{class:'btn'+(r?'':' primary'),type:'button',text:r?'録り直す（45秒）':'● 回答する（45秒）',onclick:()=>ivRec()}),r?gb:null),msg);
  if(!S().gkey&&r)b.append(h('p',{class:'small muted',text:'添削にはホームの設定で Gemini の API キーを入れてください。'}));
+ if(r)b.append(ivManual(r));
  if(fb)b.append(ivFbCard(fb));
  const nav=h('div',{class:'row',style:'justify-content:space-between;margin-top:10px'});
  if(IVS.kata)nav.append(h('span'),h('button',{class:'btn',type:'button',text:'次の問題へ',onclick:()=>{stopAllSpeak();KT&&KT.mode==='bone'?kataBone(true):kataGuide(false)}}));
@@ -1031,13 +1049,24 @@ async function ivGrade(btn,msg){const r=await IDB.get(ivKey(IVS.i)).catch(()=>nu
   const txt=await gemCall([{text:ivPrompt(tp.q[i].en,qty(tp,i))},{inline_data:{mime_type:mime,data}}],false,t=>{msg.textContent=t});
   const e=parseIV(txt);if(!e){msg.textContent='返事を読み取れませんでした。もう一度押してください。';btn.disabled=false;return}
   e.secs=r.secs;const st=ivState();st.fb[tp.id]=st.fb[tp.id]||{};st.fb[tp.id][i]=e;LS.set('iv',st);if(IVS&&IVS.tp===tp&&IVS.i===i)ivBody()}
- catch(err){msg.textContent=String(err.message||err)==='nokey'?'API キーがありません。':'送れませんでした：'+(err.message||err);btn.disabled=false}}
+ catch(err){msg.textContent=String(err.message||err)==='nokey'?'API キーがありません。':'送れませんでした：'+(err.message||err)+(/503|混雑/.test(String(err.message))?' すぐ添削したい時は、下の「Gemini アプリで添削」を開いてください。':'');btn.disabled=false;const d=document.querySelector('#ivBody details.fb');if(d&&/503|混雑/.test(String(err.message)))d.open=true}}
 function parseIV(txt){const t=txt.replace(/\r/g,'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'');const parts=t.split(/【([^】]+)】/);const sec={};for(let i=1;i<parts.length;i+=2)sec[parts[i].trim()]=(parts[i+1]||'').trim();
  const get=k=>{const key=Object.keys(sec).find(x=>x.replace(/\s/g,'').toLowerCase().includes(k));return key!=null?sec[key]:''};
  const items=s=>s.split('\n').map(x=>x.trim()).filter(x=>/^[-・*•\d]/.test(x)).map(x=>x.replace(/^([-・*•]|\d+[.)．])\s*/,'')).filter(Boolean).map(x=>{const m=x.split(/\s*[|｜]\s*/);return m.length>1?{p:m[0],t:m.slice(1).join(' ')}:{p:'',t:x}});
  const sc=get('予想点').match(/(\d(?:\.\d)?)/);const tr=get('書き起こし');
  const e={date:today(),score:sc?+sc[1]:null,heard:tr,words:(tr.match(/[A-Za-z']+/g)||[]).filter(w=>!/^(um+|uh+)$/i.test(w)).length,good:items(get('good')),dev:items(get('development')),model:get('模範解答'),kata:items(get('型チェック')),next:get('次に直す'),para:items(get('言い換え')),phr:items(get('使えるフレーズ'))};
  if(!e.heard&&!e.good.length&&!e.dev.length)return null;return e}
+// API がだめな時の手動ルート：指示をコピー → 録音を共有 → Gemini アプリの返事を貼る
+function ivManual(r){const tp=IVS.tp,i=IVS.i,holder=h('div'),m=h('p',{class:'small'});
+ const cb=h('button',{class:'btn',type:'button',text:'① 指示をコピー'});cb.onclick=()=>copyBox(ivPrompt(tp.q[i].en,qty(tp,i)),cb,holder);
+ const sb=h('button',{class:'btn',type:'button',text:'② 録音を共有'});sb.onclick=async()=>{const ext=/mp4|aac|m4a/.test(r.type||'')?'m4a':/webm/.test(r.type||'')?'webm':'wav';const f=new File([r.blob],'interview_'+(tp.en||tp.id)+'_Q'+(i+1)+'.'+ext,{type:(r.type||'audio/mp4').split(';')[0]});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+  const a=h('a',{href:URL.createObjectURL(f),download:f.name});document.body.append(a);a.click();a.remove();m.textContent='録音ファイルを保存しました。Gemini アプリで添付してください。'};
+ const ta=h('textarea',{class:'pastebox',placeholder:'③ Gemini アプリの返事を全部ここに貼る','aria-label':'Gemini の添削'});
+ const sv=h('button',{class:'btn primary',type:'button',text:'④ 添削を保存',onclick:()=>{const e=parseIV(ta.value);if(!e){m.textContent='読み取れませんでした。【書き起こし】などの見出しが入った返事を、そのまま全部貼ってください。';return}e.secs=r.secs;e.src='app';const st=ivState();st.fb[tp.id]=st.fb[tp.id]||{};st.fb[tp.id][i]=e;LS.set('iv',st);ivBody()}});
+ return h('details',{class:'fb',style:'margin-top:8px'},h('summary',{text:'Gemini アプリで添削（自動がだめな時）'}),
+  h('ol',{class:'small',style:'padding-left:20px;margin:6px 0'},h('li',{text:'「① 指示をコピー」'}),h('li',{text:'「② 録音を共有」→ Gemini アプリを選ぶ（出ない時は保存して、Gemini アプリの＋から添付）'}),h('li',{text:'Gemini アプリの入力欄に①を貼って送る'}),h('li',{text:'返事を全部コピーして下に貼り、「④ 添削を保存」'})),
+  h('div',{class:'row'},cb,sb),holder,ta,h('div',{class:'row'},sv),m)}
 function ivFbCard(f){const card=h('div',{class:'fbrow'},h('div',{class:'k num'},f.score!=null?h('span',null,'予想点 ',h('b',{text:f.score+' / 5'})):null,h('span',null,'語数 ',h('b',{text:f.words+'語'})),f.secs?h('span',null,'時間 ',h('b',{text:Math.round(f.secs)+'秒'})):null,h('span',{class:'muted',text:f.date})));
  if(f.next)card.append(h('p',{style:'margin:6px 0',text:'次に直す1点：'+f.next}));
  if(f.kata&&f.kata.length)card.append(h('div',{class:'kchk'},h('div',{class:'small muted',text:'型チェック'}),h('div',{class:'kchips'},f.kata.map(x=>{const ok=/^[○◯〇]/.test(x.t),mid=/^△/.test(x.t);return h('span',{class:'kc2 '+(ok?'ok':mid?'mid':'ng'),title:x.t,text:(x.p||'').replace(/\s+/g,' ')+' '+(ok?'○':mid?'△':'×')})})),f.kata.filter(x=>!/^[○◯〇]/.test(x.t)).map(x=>h('div',{class:'small',text:x.p+'：'+x.t}))));
